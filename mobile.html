@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cẩm Nang Thuyết Trình Vòng 2 — Bản Đọc Điện Thoại</title>
+  <style>
+    @page { size: 120mm 210mm; margin: 7mm 6mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.58;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, #0f766e, #1d4ed8);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 14px 15px;
+      margin-bottom: 12px;
+    }
+    .hero h1 { margin: 0 0 4px; font-size: 18px; line-height: 1.3; }
+    .hero p { margin: 0; font-size: 13px; opacity: 0.94; }
+
+    .toc {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+    }
+    .toc a {
+      text-decoration: none;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #0f766e;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    h2.sec-title {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      color: #0f766e;
+      padding-bottom: 5px;
+      border-bottom: 2px solid #99f6e4;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .card-head strong { font-size: 14px; color: #0f172a; }
+    .tm {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .say {
+      background: #f0fdf4;
+      border-left: 3.5px solid #10b981;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13.8px;
+      color: #0f172a;
+    }
+    .note {
+      margin-top: 6px;
+      font-size: 12.2px;
+      color: #475569;
+    }
+    .qa-q {
+      font-weight: 700;
+      font-size: 13.8px;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 0 4px;
+      font-family: Consolas, monospace;
+      font-size: 0.88em;
+      color: #0f766e;
+    }
+    .nums {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .num {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 10px;
+      page-break-inside: avoid;
+    }
+    .num strong { display: block; font-size: 15px; color: #0f766e; }
+    .num span { font-size: 11.5px; color: #475569; }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-left: 4px solid #d97706;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      margin-bottom: 10px;
+      page-break-inside: avoid;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 12.5px; line-height: 1.5; }
+      .toc { display: none; }
+      .wrap { max-width: 100%; }
+      .card { border-color: #cbd5e1; }
+      #s-qa { page-break-before: always; break-before: page; margin-top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Cẩm Nang Chia Sẻ Vòng 2 (10' Trình Bày + 5' Hỏi Đáp)</h1>
+      <p>Khớp đúng 10 slide trên màn hình · Không cần Alt+Tab · Văn phong nhẹ nhàng, khiêm tốn, tự nhiên</p>
+    </div>
+
+    <div class="toc">
+      <a href="#s-script">1. Lời nói 10 slide</a>
+      <a href="#s-qa">2. Gợi ý 7 câu hỏi của BTC / anh Auditor</a>
+      <a href="#s-nums">3. Số liệu nhớ nhanh</a>
+    </div>
+
+    <div class="tip-box">
+      <strong>Lưu ý nhỏ trước khi nói:</strong> Cứ nói chậm rãi, tự nhiên như đang chia sẻ kinh nghiệm làm bài với anh chị trong team. Slide nào có ảnh chụp nhỏ, chỉ cần <strong>bấm thẳng vào ảnh</strong> để phóng to lên cho mọi người xem, xong bấm lại để đóng — không cần chuyển qua lại giữa các cửa sổ.
+    </div>
+
+    <!-- PART 1: 10-SLIDE HUMBLE NATURAL VIETNAMESE SCRIPT -->
+    <h2 class="sec-title" id="s-script">1. Kịch bản lời nói theo từng Slide (Tổng ~9 phút 30 giây)</h2>
+
+    <div class="card">
+      <div class="card-head"><strong>Slide 1 — Chào hỏi &amp; Mở đầu</strong><span class="tm">0:00 – 0:45</span></div>
+      <div class="say">
+        "Dạ em chào anh chị BTC, anh Auditor và mọi người ạ. Em làm chủ yếu bên mảng low-code và tiếp xúc trực tiếp với khách hàng là chính, nên thật ra lúc mới nhận đề tài backend này em cũng hơi lo vì không phải thế mạnh code thuần của em. Hôm nay em xin chia sẻ lại cách em đã tiếp cận bài toán, kết quả đạt được, và cả những chỗ vẫn còn hạn chế để nhờ anh Auditor và mọi người góp ý thêm ạ."
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><strong>Slide 2 — Cách em hiểu đề bài</strong><span class="tm">0:45 – 1:45</span></div>
+      <div class="say">
+        "Lúc mới thử chat thẳng với AI để sinh nguyên một dự án theo 65 tiêu chuẩn trong file Excel, em gặp hai chuyện hơi ngại: một là mỗi lần chạy nó lại ra một kiểu khác nhau, hai là có lúc AI báo làm xong rồi nhưng chạy thử mới thấy thiếu chỗ này lỗi chỗ kia. Nhớ lại hai ý chính BTC chia sẻ ở buổi đầu — phải nói rõ đầu vào cần gì (trang Project Choices) và có bộ tiêu chí nghiệm thu rõ ràng (65 tiêu chuẩn) — nên em chọn cách làm gần với thói quen low-code của em: tách các phần nền tảng thành những khối có sẵn, rồi nhờ máy tự chạy kiểm tra thật."
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><strong>Slide 3 — Quy trình 2 lớp &amp; 2 bước duyệt (có ảnh)</strong><span class="tm">1:45 – 2:50</span></div>
+      <div class="say">
+        "Em chia cách làm ra hai phần. Phần trên là Claude Code dùng lệnh <code>/ship-backend</code> và 5 skills để đọc yêu cầu hoặc file <code>choices.json</code> bên trái màn hình. Giống như khi làm dự án với khách hàng, em để sẵn <strong>hai điểm dừng bắt buộc</strong> như chỗ tô vàng bên phải: dừng lần một để con người xem lại yêu cầu rồi gõ <code>approve requirements</code>, dừng lần hai để duyệt bản vẽ tính năng rồi gõ <code>approve architecture</code> mới cho sinh code. Ở bản nộp em giữ gọn không cài thêm MCP hay Sub-agents chạy ngầm để ai tải về cũng giải nén chạy được ngay mà không phải cấu hình phức tạp."
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><strong>Slide 4 — Xem thử 1 khối trong 21 khối tính năng (có ảnh)</strong><span class="tm">2:50 – 3:55</span></div>
+      <div class="say">
+        "Trên màn hình là hình dung trực tiếp của 21 khối tính năng bên cột trái, và khi mở một khối cụ thể như <code>persistence-sqlite</code> ra thì nó chỉ là một file JSON mô tả khá đơn giản. Trong đó ghi rõ khối này chạy được trên nền tảng nào, bắt buộc đi kèm khối nào, và xung đột với khối nào — ví dụ đã chọn SQLite thì không thể chọn cùng lúc PostgreSQL hay In-Memory. Nó cũng ghi rõ phải sinh ra file gì, cần chạy test gì và nối thẳng về mã chuẩn <code>DAT-01</code> đến <code>DAT-06</code> trong file Excel. Nhờ vậy hệ thống tránh được việc tự đoán mò khi người dùng nhập yêu cầu mâu thuẫn."
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><strong>Slide 5 — Dự án .NET 10 sinh ra &amp; điểm đánh đổi (có ảnh)</strong><span class="tm">3:55 – 5:00</span></div>
+      <div class="say">
+        "Còn đây là cấu trúc một dự án .NET 10 sinh ra bên tay trái. So với bộ demo tham chiếu của KMS chia thành nhiều file <code>.csproj</code> riêng, thì ở đây em chọn gom vào một project nhưng tách thư mục rõ theo từng tầng: <code>Domain</code>, <code>Application</code>, <code>Infrastructure</code> và <code>Api</code>. Lý do em chọn vậy là để khi ghép động 21 tính năng thì việc build và đóng gói Docker gọn nhẹ hơn. Tất nhiên cách này có điểm đánh đổi là không tách vật lý thành nhiều project, nên em bù lại bằng file <code>ArchitectureTests.cs</code> bên phải — dùng Reflection để tự kiểm tra, hễ tầng lõi lỡ gọi nhầm sang EF Core hay Infrastructure là test sẽ báo lỗi ngay."
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><strong>Slide 6 — Quá trình tự sửa sai &amp; tự rà lỗi</strong><span class="tm">5:00 – 6:05</span></div>
+      <div class="say">
+        "Thật ra bài của em cũng trải qua nhiều lần sửa sai chứ không được ngay từ đầu. Hồi bản nháp đầu tiên em tự rà lại thấy còn rất yếu, bài test viết hơi sơ sài. Sau đó em làm dần qua 22 bước và học được cách tách riêng một phiên AI đóng vai người ngoài đi soi lỗi. Chính nhờ bước tự phản biện đó mà em phát hiện ra nhiều lỗi khá thực tế, như: công cụ đo coverage bị đếm nhầm code tự sinh trong thư mục <code>obj/</code>; trang xem audit log quên lọc theo tenant nên công ty này thấy log công ty kia; hay lỗi khi để trống một trường không bắt buộc thì database báo lỗi 500. Em đều đã sửa lại và viết test để lần sau không bị lặp nữa."
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><strong>Slide 7 — Chạy thực tế trên dòng lệnh (có ảnh)</strong><span class="tm">6:05 – 7:05</span></div>
+      <div class="say">
+        "Đây là ảnh chụp kết quả lúc chạy trực tiếp bằng dòng lệnh để mọi người hình dung mà em khỏi phải chuyển tab. Khi chạy <code>generate</code> thì khoảng một giây là ra dự án, còn khi chạy <code>verify</code> thì máy tự kiểm tra từng đầu mục một: từ quét mật khẩu, chạy unit test, kiểm tra Dockerfile, cho đến bật hẳn ứng dụng lên gọi thử API thật. Có một chi tiết nhỏ ở dòng tô vàng là khi em thử tắt Docker trên máy, hệ thống tự ghi nhận <code>docker-build: NOT_RUN</code> một cách trung thực chứ không bị treo hay báo lỗi oan trên máy người khác. Bên dưới là kết quả kiểm tra tính nhất quán 7/7 dự án khớp mã SHA-256 và 44/44 unit test của chính bộ khung."
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><strong>Slide 8 — Tổng quan 9 dự án mẫu trên Dashboard (có 2 ảnh)</strong><span class="tm">7:05 – 8:00</span></div>
+      <div class="say">
+        "Sau khi chạy kiểm chứng xong, hệ thống gom kết quả lại thành một file web xem offline không cần mạng như hai ảnh trên slide. Em đã thử dựng 9 dự án mẫu từ đơn giản nhất đến mẫu nhiều tính năng nhất là <code>orders-enterprise</code> (19 khối tính năng, đạt 58/65 tiêu chuẩn áp dụng), có cả bản SQLite, PostgreSQL và một bản Python thuần để chạy thử nhanh. Tổng cộng trên 9 mẫu đạt 275/275 lượt kiểm tra tự động, độ phủ dòng trung bình của .NET khoảng 96%, không có lỗ hổng thư viện hay lộ mật khẩu, và cả 9 mẫu đều đã build chạy thử trong Docker với user thường không dùng quyền root."
+      </div>
+      <div class="note">Mẹo: Nếu muốn mọi người nhìn rõ bảng 9 dự án, bấm 1 cái vào ảnh bên phải để phóng to 5 giây rồi bấm đóng.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><strong>Slide 9 — Các điểm còn hạn chế (rất nên nói thẳng!)</strong><span class="tm">8:00 – 9:00</span></div>
+      <div class="say">
+        "Bên cạnh những phần chạy được thì bài làm của em vẫn còn khá nhiều hạn chế, và em cũng ghi thẳng vào mục <code>Scope &amp; Honesty Notes</code> ngay trong báo cáo sinh ra như ảnh bên phải để không gây hiểu nhầm:
+        Thứ nhất, các phần như đăng nhập, multi-tenant hay audit log hiện mới dừng ở mức <strong>khung khởi tạo (starter)</strong> — dùng API key và lưu tạm trong bộ nhớ; nếu đưa vào hệ thống production nhiều server thì cần thay sang OIDC và lưu DB/Redis.
+        Thứ hai, còn 7 mục trong 65 chuẩn em để N/A vì chưa làm các kết nối ngoài như RabbitMQ hay S3.
+        Thứ ba, bộ sinh cố định chỉ tiện cho bước dựng khung ban đầu, sang giai đoạn làm nghiệp vụ phức tạp vẫn cần dev và AI làm tiếp.
+        Và cuối cùng, em chạy chủ yếu trên Windows nên nhánh máy Mac/Linux mới test qua mock, còn cuối kỳ tài khoản Claude bị trục trặc nên đợt rà cuối em test qua dòng lệnh là chính."
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><strong>Slide 10 — Bài học rút ra &amp; Cảm ơn</strong><span class="tm">9:00 – 9:35</span></div>
+      <div class="say">
+        "Tóm lại sau đợt làm bài này, với tư cách một người làm low-code, em thấy có ba điều khá hữu ích muốn chia sẻ cùng mọi người: một là làm rõ đầu vào và tiêu chí kiểm tra từ sớm; hai là cho máy tự chạy kiểm chứng thật thay vì chỉ nhìn qua; và ba là nên có thêm một lượt AI độc lập đóng vai người phản biện để tự soi lỗi. Em cảm ơn anh Chung, chị Trang và mọi người đã lắng nghe, rất mong nhận được các câu hỏi và góp ý từ anh Auditor cùng cả nhà ạ!"
+      </div>
+    </div>
+
+    <!-- PART 2: HUMBLE, NATURAL ANSWERS TO ANH CHUNG'S CHALLENGES -->
+    <h2 class="sec-title" id="s-qa">2. Gợi ý trả lời nhẹ nhàng 7 câu Auditor có thể hỏi (5 phút Q&amp;A)</h2>
+
+    <div class="tip-box">
+      <strong>Tinh thần lúc trả lời Auditor:</strong> Lắng nghe kỹ → đồng ý ngay với những điểm anh góp ý đúng → giải thích ngắn gọn (30 giây) lý do mình làm vậy → thừa nhận thẳng nếu chỗ đó còn thiếu và nêu hướng mình sẽ cải thiện. Không cần tranh luận hơn thua!
+    </div>
+
+    <div class="card">
+      <div class="qa-q">1. "Em dùng template Python cố định để sinh code — vậy sau này nghiệp vụ phức tạp (Day-2) có bị cứng không?"</div>
+      <div class="say">"Dạ anh nói rất đúng ạ. Em cũng xác định rõ phần generator này chỉ lo đoạn dựng khung ban đầu (Day-1) cho đều tay và đỡ sót 65 tiêu chuẩn thôi ạ. Khi khung nền đã chạy ổn rồi thì sang phần nghiệp vụ phức tạp (Day-2), anh em dev và Claude Code sẽ code linh hoạt trực tiếp trên khung đó, còn bộ test kiến trúc với <code>verify</code> đóng vai trò nhắc nhở để code mới không làm lệch chuẩn ban đầu."</div>
+    </div>
+
+    <div class="card">
+      <div class="qa-q">2. "Mấy mục như SEC-06 (header X-Tenant-Id), SEC-07 (lưu RAM), DAT-03 (EnsureCreated) đánh Done có hơi rộng tay không?"</div>
+      <div class="say">"Dạ đúng là nếu chấm theo chuẩn production nhiều server thì mấy mục đó chưa đủ thật ạ. Em cũng ngại bị hiểu nhầm là làm qua loa nên mới thêm phần <code>Scope &amp; Honesty Notes</code> ngay dưới bảng để nói rõ đây mới là mức starter và đã tách sẵn interface (<code>ITenantProvider</code>, <code>IAuditLogStore</code>) cho dễ thay sau này. Nếu phân loại kỹ hơn thành mức <em>Starter / Partial</em> thì em hoàn toàn đồng ý với góp ý của anh ạ."</div>
+    </div>
+
+    <div class="card">
+      <div class="qa-q">3. "Sao em không tách Multi-project .sln giống bộ demo tham chiếu của BTC?"</div>
+      <div class="say">"Dạ bộ mẫu multi-project của BTC rất chuẩn cho dự án lớn nhiều team ạ. Ở bài em do muốn thử ghép linh hoạt 21 khối tính năng nên em chọn để 1 project chia thư mục trước cho đỡ phức tạp phần sinh file <code>.csproj</code> và build Docker nhanh hơn, rồi thêm <code>ArchitectureTests.cs</code> để giữ ranh giới giữa các tầng. Nếu phát triển tiếp thì em rất muốn thêm tùy chọn cho người dùng chọn xuất 1 project hay nhiều project ạ."</div>
+    </div>
+
+    <div class="card">
+      <div class="qa-q">4. "Em làm low-code là chính, làm sao em tự kiểm soát được chất lượng code .NET do AI viết ra?"</div>
+      <div class="say">"Dạ đúng là em không rành sâu C# bằng các bạn backend thuần, nên em không dám tự nhìn code bằng mắt thường rồi kết luận là ổn ạ. Em dựa vào ba cách để tự kiểm tra: một là bắt buộc chạy hết các công cụ chuẩn như <code>dotnet format</code>, biên dịch không cảnh báo, đo độ phủ test, quét CVE và chạy Docker thật; hai là cho một phiên AI khác đóng vai người phản biện đi tìm lỗi giúp em; và ba là gửi request thật vào app đang chạy để kiểm tra từng tình huống lỗi."</div>
+    </div>
+
+    <div class="card">
+      <div class="qa-q">5. "Em đã chạy thử thực tế bằng Claude Code chưa hay chỉ chạy lệnh Python?"</div>
+      <div class="say">"Dạ trước đó em có chạy thử trên Claude Desktop với một dự án mới là <code>demo-invoices-api</code> ạ — cũng nhờ lần chạy thật đó mà em mới phát hiện ra lỗi Coverlet đếm nhầm <code>obj/</code> và thấy Claude phải tự mở file mẫu để xem cấu trúc <code>request.json</code>, nên em đã sửa lại <code>SKILL.md</code> cho rõ hơn. Gần đây tài khoản Claude của em gặp chút trục trặc nên vòng kiểm tra chốt cuối em test chủ yếu qua CLI và giải nén file ZIP sạch ạ."</div>
+    </div>
+
+    <div class="card">
+      <div class="qa-q">6. "Sao trong bài không thấy em dùng MCP hay Sub-agents cho Claude Code?"</div>
+      <div class="say">"Dạ ở phần sản phẩm nộp em cố tình giữ đơn giản nhất có thể để mọi người giải nén ra là chạy được ngay, không phải cấu hình thêm MCP server hay phụ thuộc mạng. Quy trình <code>/ship-backend</code> đi tuần tự và cần dừng chờ con người duyệt 2 lần nên em gom vào 5 Skills trên cùng một luồng cho dễ theo dõi. Còn lúc làm và rà soát bài thì em có tách riêng phiên AI phản biện giống mô hình sub-agent. Nếu áp dụng vào dự án thật ở KMS mà cần lấy yêu cầu từ Jira hay Figma thì gắn MCP vào sẽ rất hợp lý ạ."</div>
+    </div>
+
+    <div class="card">
+      <div class="qa-q">7. "Muốn thêm một ngôn ngữ mới (Node.js/Java) hoặc thêm tính năng thứ 22 thì có vướng gì không?"</div>
+      <div class="say">"Dạ phần khai báo quy tắc em tách riêng ra thư mục <code>packs/</code> rồi nên thêm một khối mới chỉ cần thêm file <code>manifest.json</code>, phần sinh code tương ứng và bài test trong <code>verifier.py</code>, không phải sửa nhiều vào phần lập kế hoạch. Tuy nhiên hiện tại template sinh code .NET vẫn viết gọn trong một file <code>dotnet.py</code> hơi dài — nếu mở rộng lớn hơn thì em sẽ cần tách nhỏ file generator đó ra cho dễ bảo trì hơn ạ."</div>
+    </div>
+
+    <!-- PART 3: GOLDEN NUMBERS -->
+    <h2 class="sec-title" id="s-nums">3. Bảng số liệu nhớ nhanh (commit <code>eca6dfc</code>)</h2>
+    <div class="nums">
+      <div class="num"><strong>65 / 65</strong><span>Tiêu chuẩn khớp file Excel KMS</span></div>
+      <div class="num"><strong>21 khối · 2 nền tảng</strong><span>.NET 10 &amp; Python stdlib</span></div>
+      <div class="num"><strong>9 dự án mẫu</strong><span>Từ đơn giản đến 19 tính năng</span></div>
+      <div class="num"><strong>275 / 275 PASS</strong><span>Tổng kiểm tra tự động (0 lỗi)</span></div>
+      <div class="num"><strong>58 / 65 Done</strong><span>orders-enterprise (7 mục N/A)</span></div>
+      <div class="num"><strong>96.02%</strong><span>Độ phủ dòng .NET trung bình</span></div>
+      <div class="num"><strong>9 / 9 Docker</strong><span>Chạy thật với USER 10001</span></div>
+      <div class="num"><strong>44 tests + 3 probes</strong><span>7/7 khớp SHA-256 · 0 CVE/Secret</span></div>
+    </div>
+  </div>
+</body>
+</html>

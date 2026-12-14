@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KMS Backend Forge v2.0 — Judge Review Dashboard</title>
+  <style>
+    :root { --bg:#f8fafc; --fg:#0f172a; --muted:#475569; --card:#ffffff; --line:#cbd5e1; --ok:#0f766e; --fail:#b91c1c; --notrun:#b45309; }
+    body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; background: var(--bg); color: var(--fg); line-height: 1.5; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 24px; }
+    header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; border-bottom:2px solid var(--line); padding-bottom:16px; margin-bottom:20px; }
+    .kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap:12px; margin-bottom:24px; }
+    .kpi { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px; }
+    .kpi .num { font-size:1.5rem; font-weight:700; color:var(--ok); }
+    .kpi .num.warn { color:var(--fail); }
+    .kpi .num.notrun { color:var(--notrun); }
+    .kpi .lbl { font-size:.82rem; color:var(--muted); }
+    .panel { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; margin-bottom:20px; overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:.86rem; }
+    th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--line); white-space:nowrap; }
+    th { background:#f1f5f9; font-weight:600; }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:.75rem; font-weight:700; }
+    .badge.pass { background:#ccfbf1; color:#115e59; }
+    .badge.fail { background:#fee2e2; color:#991b1b; }
+    .ok { color:var(--ok); } .warn { color:var(--fail); } .notrun { color:var(--notrun); }
+    details.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 14px; margin-bottom:10px; }
+    details.card summary { cursor:pointer; }
+    .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-top:10px; }
+    .probes { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:12px; }
+    .probe-box { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px; }
+    pre { background:#0f172a; color:#e2e8f0; padding:10px; border-radius:6px; overflow:auto; max-height:220px; font-size:.75rem; }
+    input[type=search] { padding:7px 10px; border:1px solid var(--line); border-radius:6px; width:260px; }
+    @media (max-width:720px) { .grid2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1 style="margin:0;">KMS Backend Forge v2.0.0 — Judge Review Dashboard</h1>
+        <p style="margin:4px 0 0;color:var(--muted);">Offline self-contained evidence summary generated from <code>final/</code></p>
+      </div>
+      <input id="filter" type="search" placeholder="Filter examples (e.g. orders, pg, python)..." />
+    </header>
+
+    <section class="kpis">
+      <div class="kpi"><div class="num">9</div><div class="lbl">Verified Examples</div></div>
+      <div class="kpi"><div class="num ok">275/275</div><div class="lbl">Automated Checks Passed</div></div>
+      <div class="kpi"><div class="num">96.02%</div><div class="lbl">Avg .NET Line Coverage</div></div>
+      <div class="kpi"><div class="num ok">0 / 0</div><div class="lbl">NuGet CVE Failures / Leaked Secrets</div></div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0;">Compliance Across Standard Areas (<code>orders-enterprise</code>)</h2>
+      <svg viewBox="0 0 680 276" width="100%" style="max-width:680px;height:auto;" role="img" aria-label="Compliance by Standard Area">
+<text x="4" y="28" font-size="12" fill="#1e293b" font-family="system-ui,sans-serif">1. Codebase setup</text>
+<rect x="230" y="16" width="320" height="16" rx="4" fill="#e2e8f0" />
+<rect x="230" y="16" width="320" height="16" rx="4" fill="#0f766e" />
+<text x="560" y="28" font-size="11" fill="#334155" font-family="ui-monospace,monospace">8/8 (8 app.)</text>
+<text x="4" y="56" font-size="12" fill="#1e293b" font-family="system-ui,sans-serif">2. API</text>
+<rect x="230" y="44" width="320" height="16" rx="4" fill="#e2e8f0" />
+<rect x="230" y="44" width="300" height="16" rx="4" fill="#0f766e" />
+<text x="560" y="56" font-size="11" fill="#334155" font-family="ui-monospace,monospace">15/16 (15 app.)</text>
+<text x="4" y="84" font-size="12" fill="#1e293b" font-family="system-ui,sans-serif">3. Security &amp; identity</text>
+<rect x="230" y="72" width="320" height="16" rx="4" fill="#e2e8f0" />
+<rect x="230" y="72" width="280" height="16" rx="4" fill="#0f766e" />
+<text x="560" y="84" font-size="11" fill="#334155" font-family="ui-monospace,monospace">7/8 (7 app.)</text>
+<text x="4" y="112" font-size="12" fill="#1e293b" font-family="system-ui,sans-serif">4. Data &amp; persistence</text>
+<rect x="230" y="100" width="320" height="16" rx="4" fill="#e2e8f0" />
+<rect x="230" y="100" width="320" height="16" rx="4" fill="#0f766e" />
+<text x="560" y="112" font-size="11" fill="#334155" font-family="ui-monospace,monospace">6/6 (6 app.)</text>
+<text x="4" y="140" font-size="12" fill="#1e293b" font-family="system-ui,sans-serif">5. Background work &amp; integrations</text>
+<rect x="230" y="128" width="320" height="16" rx="4" fill="#e2e8f0" />
+<rect x="230" y="128" width="120" height="16" rx="4" fill="#0f766e" />
+<text x="560" y="140" font-size="11" fill="#334155" font-family="ui-monospace,monospace">3/8 (3 app.)</text>
+<text x="4" y="168" font-size="12" fill="#1e293b" font-family="system-ui,sans-serif">6. Observability</text>
+<rect x="230" y="156" width="320" height="16" rx="4" fill="#e2e8f0" />
+<rect x="230" y="156" width="320" height="16" rx="4" fill="#0f766e" />
+<text x="560" y="168" font-size="11" fill="#334155" font-family="ui-monospace,monospace">6/6 (6 app.)</text>
+<text x="4" y="196" font-size="12" fill="#1e293b" font-family="system-ui,sans-serif">7. Testing &amp; quality</text>
+<rect x="230" y="184" width="320" height="16" rx="4" fill="#e2e8f0" />
+<rect x="230" y="184" width="320" height="16" rx="4" fill="#0f766e" />
+<text x="560" y="196" font-size="11" fill="#334155" font-family="ui-monospace,monospace">6/6 (6 app.)</text>
+<text x="4" y="224" font-size="12" fill="#1e293b" font-family="system-ui,sans-serif">8. Build &amp; delivery</text>
+<rect x="230" y="212" width="320" height="16" rx="4" fill="#e2e8f0" />
+<rect x="230" y="212" width="320" height="16" rx="4" fill="#0f766e" />
+<text x="560" y="224" font-size="11" fill="#334155" font-family="ui-monospace,monospace">3/3 (3 app.)</text>
+<text x="4" y="252" font-size="12" fill="#1e293b" font-family="system-ui,sans-serif">9. Production readiness</text>
+<rect x="230" y="240" width="320" height="16" rx="4" fill="#e2e8f0" />
+<rect x="230" y="240" width="320" height="16" rx="4" fill="#0f766e" />
+<text x="560" y="252" font-size="11" fill="#334155" font-family="ui-monospace,monospace">4/4 (4 app.)</text>
+</svg>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0;">Verification Matrix</h2>
+      <table>
+        <thead>
+          <tr><th>Example</th><th>Stack</th><th>Status</th><th>Fmt (App / Tests)</th><th>Tests</th><th>Line / Branch Cov</th><th>Docker</th><th>CVEs</th><th>Secret Scan</th><th>Not Run</th><th>Std Done</th></tr>
+        </thead>
+        <tbody id="matrix-body">
+          <tr data-name='catalog-api'><td><strong>catalog-api</strong></td><td>.NET 10</td><td><span class='badge pass'>PASS</span></td><td>PASS / PASS</td><td>9</td><td>96.12% / 67.36%</td><td>PASS</td><td>PASS</td><td>PASS</td><td>0</td><td>36/65</td></tr><tr data-name='durable-api'><td><strong>durable-api</strong></td><td>.NET 10</td><td><span class='badge pass'>PASS</span></td><td>PASS / PASS</td><td>11</td><td>95.09% / 69.56%</td><td>PASS</td><td>PASS</td><td>PASS</td><td>0</td><td>39/65</td></tr><tr data-name='jobs-api'><td><strong>jobs-api</strong></td><td>.NET 10</td><td><span class='badge pass'>PASS</span></td><td>PASS / PASS</td><td>10</td><td>96.19% / 67.74%</td><td>PASS</td><td>PASS</td><td>PASS</td><td>0</td><td>37/65</td></tr><tr data-name='orders-enterprise'><td><strong>orders-enterprise</strong></td><td>.NET 10</td><td><span class='badge pass'>PASS</span></td><td>PASS / PASS</td><td>22</td><td>96.21% / 72.03%</td><td>PASS</td><td>PASS</td><td>PASS</td><td>0</td><td>58/65</td></tr><tr data-name='pg-api'><td><strong>pg-api</strong></td><td>.NET 10</td><td><span class='badge pass'>PASS</span></td><td>PASS / PASS</td><td>11</td><td>94.69% / 69.56%</td><td>PASS</td><td>PASS</td><td>PASS</td><td>0</td><td>39/65</td></tr><tr data-name='products-api'><td><strong>products-api</strong></td><td>.NET 10</td><td><span class='badge pass'>PASS</span></td><td>PASS / PASS</td><td>9</td><td>96.15% / 66.84%</td><td>PASS</td><td>PASS</td><td>PASS</td><td>0</td><td>36/65</td></tr><tr data-name='python-catalog'><td><strong>python-catalog</strong></td><td>Python stdlib</td><td><span class='badge pass'>PASS</span></td><td>N/A / N/A</td><td>PASS</td><td>Python unittest</td><td>PASS</td><td>N/A</td><td>PASS</td><td>0</td><td>30/65</td></tr><tr data-name='secure-api'><td><strong>secure-api</strong></td><td>.NET 10</td><td><span class='badge pass'>PASS</span></td><td>PASS / PASS</td><td>10</td><td>97.6% / 71.02%</td><td>PASS</td><td>PASS</td><td>PASS</td><td>0</td><td>39/65</td></tr><tr data-name='users-api'><td><strong>users-api</strong></td><td>.NET 10</td><td><span class='badge pass'>PASS</span></td><td>PASS / PASS</td><td>9</td><td>96.14% / 66.32%</td><td>PASS</td><td>PASS</td><td>PASS</td><td>0</td><td>36/65</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0;">Framework Probes &amp; Tests</h2>
+      <div class="probes"><div class='probe-box'><h4>framework-tests.json</h4><p>Status: <strong class='ok'>PASS</strong></p><pre>{
+  &quot;command&quot;: &quot;python -m unittest discover -s tests -v&quot;,
+  &quot;exit_code&quot;: 0,
+  &quot;status&quot;: &quot;PASS&quot;,
+  &quot;output&quot;: &quot;test_dotnet_choices_compile_to_valid_profile (test_choices.ChoicesCompilerTests.test_dotnet_choices_compile_to_valid_profile) ... ok\ntest_excel_i04_multitenancy_values_enable_tenant_isolation (test_choices.ChoicesCompilerTests.test_excel_i04_multitenancy_values_enable_tenant_isolation) ... ok\ntest_human_spaced_p02_and_duplicate_a02_compile_cleanly (test_choices.ChoicesCompilerTests.test_human_spaced_p02_and_duplicate_a02_compile_cleanly) ... ok\ntest_python_choices_skip_dotnet_only_capabilities (test_choices.ChoicesCompilerTests.test_python_choices_skip_dotnet_only_capabilities) ... ok\ntest_python_rejects_unsupported_sql_persistence (test_choices.ChoicesCompilerTests.test_python_rejects_unsupported_sql_persistence) ... ok\ntest_unsupported_language_fails_closed (test_choices.ChoicesCompilerTests.test_unsupported_language_fails_closed) ... ok\ntest_all_optional_negative_range_and_idempotency_concurrency_pass_dotnet (test_kmsforge.FrameworkTests.test_all_optional_negative_range_and_idempotency_concurrency_pass_dotnet) ... ok\ntest_dotnet_orders_enterprise_generates_expected</pre></div><div class='probe-box'><h4>planner.json</h4><p>Status: <strong class='ok'>PASS</strong></p><pre>{
+  &quot;checks&quot;: {
+    &quot;pack_catalog_21&quot;: true,
+    &quot;planner_exit&quot;: true,
+    &quot;planner_has_core&quot;: true,
+    &quot;planner_excludes_soft_delete&quot;: true,
+    &quot;python_stack_preserved&quot;: true,
+    &quot;sqlite_inference_drops_inmemory&quot;: true,
+    &quot;from_choices_cli_compiles&quot;: true,
+    &quot;empty_fields_fails_closed&quot;: true,
+    &quot;unsupported_cap_fails_closed&quot;: true,
+    &quot;persistence_conflict_fails_closed&quot;: true
+  },
+  &quot;pass&quot;: true
+}</pre></div><div class='probe-box'><h4>repeatability.json</h4><p>Status: <strong class='ok'>PASS</strong></p><pre>{
+  &quot;requests&quot;: [
+    {
+      &quot;request&quot;: &quot;users-api&quot;,
+      &quot;files_equal&quot;: true,
+      &quot;hashes_equal&quot;: true,
+      &quot;file_count&quot;: 37
+    },
+    {
+      &quot;request&quot;: &quot;products-api&quot;,
+      &quot;files_equal&quot;: true,
+      &quot;hashes_equal&quot;: true,
+      &quot;file_count&quot;: 37
+    },
+    {
+      &quot;request&quot;: &quot;catalog-api&quot;,
+      &quot;files_equal&quot;: true,
+      &quot;hashes_equal&quot;: true,
+      &quot;file_count&quot;: 37
+    },
+    {
+      &quot;request&quot;: &quot;durable-api&quot;,
+      &quot;files_equal&quot;: true,
+      &quot;hashes_equal&quot;: true,
+      &quot;file_count&quot;: 40
+    },
+    {
+      &quot;request&quot;: &quot;pg-api&quot;,
+      &quot;files_equal&quot;: true,
+      &quot;hashes_equal&quot;: true,
+      &quot;file_count&quot;: 41
+    },
+    {
+      &quot;request&quot;: &quot;python-catalog&quot;,
+      &quot;files_equal&quot;: true,
+      &quot;hashes_equal&quot;: true,
+      &quot;file_count&quot;: 13
+    },
+    {
+      &quot;request&quot;: &quot;orders-enterprise&quot;,
+      &quot;files_equal&quot;: true,
+      &quot;hashes_equal&quot;: true,
+      &quot;file_count&quot;: 66
+    }
+  ],
+  &quot;pass&quot;: true
+}</pre></div><div class='probe-box'><h4>composition.json</h4><p>Status: <strong class='ok'>PASS</strong></p><pre>{
+  &quot;manifest&quot;: &quot;examples/catalog-composition.json&quot;,
+  &quot;graph&quot;: {
+    &quot;status&quot;: &quot;PASS&quot;,
+    &quot;checks&quot;: {
+      &quot;services_non_empty&quot;: true,
+      &quot;unique_names&quot;: true,
+      &quot;unique_ports&quot;: true,
+      &quot;dependencies_exist&quot;: true,
+      &quot;acyclic&quot;: true
+    },
+    &quot;startup_order&quot;: [
+      &quot;catalog-api&quot;,
+      &quot;jobs-api&quot;
+    ],
+    &quot;services&quot;: [
+      {
+        &quot;name&quot;: &quot;catalog-api&quot;,
+        &quot;project&quot;: &quot;examples/catalog-api/generated/CatalogApi.csproj&quot;,
+        &quot;port&quot;: 5101,
+        &quot;depends_on&quot;: []
+      },
+      {
+        &quot;name&quot;: &quot;jobs-api&quot;,
+        &quot;project&quot;: &quot;examples/jobs-api/generated/JobsApi.csproj&quot;,
+        &quot;port&quot;: 5102,
+        &quot;depends_on&quot;: [
+          &quot;catalog-api&quot;
+        ]
+      }
+    ],
+    &quot;missing_dependencies&quot;: []
+  },
+  &quot;negative_cases&quot;: {
+    &quot;duplicate_port&quot;: true,
+    &quot;cycle&quot;: true,
+    &quot;missing_dependency&quot;: true
+  },
+  &quot;runtime&quot;: {
+    &quot;ports&quot;: {
+      &quot;catalog-api&quot;: 29522,
+      &quot;jobs-api&quot;: 29525
+    },
+    &quot;catalog-api_ready&quot;: 200,
+    &quot;jobs-api_ready&quot;: 200,
+    &quot;jobs_submit&quot;: 202,
+    &quot;pass&quot;: true
+  },
+  &quot;status&quot;: &quot;PASS&quot;
+}</pre></div></div>
+    </section>
+
+    <section>
+      <h2>Detailed Evidence Per Example</h2>
+      <details class='card'><summary><strong>catalog-api</strong> — <span class='badge pass'>PASS</span> · 29 checks (0 NOT_RUN) · 37 snapshot files</summary><div class='grid2'><div><h4>Checks</h4><ul><li><code>secret-scan</code>: <strong class='ok'>PASS</strong></li><li><code>build</code>: <strong class='ok'>PASS</strong></li><li><code>dotnet-format</code>: <strong class='ok'>PASS</strong></li><li><code>dotnet-format-tests</code>: <strong class='ok'>PASS</strong></li><li><code>tests</code>: <strong class='ok'>PASS</strong></li><li><code>coverage-html-report</code>: <strong class='ok'>PASS</strong></li><li><code>release-publish</code>: <strong class='ok'>PASS</strong></li><li><code>dockerfile-lint</code>: <strong class='ok'>PASS</strong></li><li><code>docker-build</code>: <strong class='ok'>PASS</strong></li><li><code>docker-container-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>vulnerability-scan</code>: <strong class='ok'>PASS</strong></li><li><code>docs-and-compliance-present</code>: <strong class='ok'>PASS</strong></li><li><code>health-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>health-probes</code>: <strong class='ok'>PASS</strong></li><li><code>security-and-correlation-headers</code>: <strong class='ok'>PASS</strong></li><li><code>unknown-route-problemdetails</code>: <strong class='ok'>PASS</strong></li><li><code>invalid-sort-rejected</code>: <strong class='ok'>PASS</strong></li><li><code>list-items</code>: <strong class='ok'>PASS</strong></li><li><code>negative-input</code>: <strong class='ok'>PASS</strong></li><li><code>create-item</code>: <strong class='ok'>PASS</strong></li><li><code>get-by-id</code>: <strong class='ok'>PASS</strong></li><li><code>etag-optimistic-concurrency</code>: <strong class='ok'>PASS</strong></li><li><code>update-item</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-001</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-002</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-003</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-004</code>: <strong class='ok'>PASS</strong></li><li><code>profile-selected-capabilities</code>: <strong class='ok'>PASS</strong></li><li><code>profile-acceptance-contract</code>: <strong class='ok'>PASS</strong></li></ul></div><div><h4>Acceptance</h4><ul><li><code>AC-001</code> — Create a catalog item: <strong class='ok'>PASS</strong></li><li><code>AC-002</code> — List catalog items: <strong class='ok'>PASS</strong></li><li><code>AC-003</code> — Reject invalid input: <strong class='ok'>PASS</strong></li><li><code>AC-004</code> — Expose health: <strong class='ok'>PASS</strong></li></ul></div></div></details><details class='card'><summary><strong>durable-api</strong> — <span class='badge pass'>PASS</span> · 30 checks (0 NOT_RUN) · 40 snapshot files</summary><div class='grid2'><div><h4>Checks</h4><ul><li><code>secret-scan</code>: <strong class='ok'>PASS</strong></li><li><code>build</code>: <strong class='ok'>PASS</strong></li><li><code>dotnet-format</code>: <strong class='ok'>PASS</strong></li><li><code>dotnet-format-tests</code>: <strong class='ok'>PASS</strong></li><li><code>tests</code>: <strong class='ok'>PASS</strong></li><li><code>coverage-html-report</code>: <strong class='ok'>PASS</strong></li><li><code>release-publish</code>: <strong class='ok'>PASS</strong></li><li><code>dockerfile-lint</code>: <strong class='ok'>PASS</strong></li><li><code>docker-build</code>: <strong class='ok'>PASS</strong></li><li><code>docker-container-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>vulnerability-scan</code>: <strong class='ok'>PASS</strong></li><li><code>docs-and-compliance-present</code>: <strong class='ok'>PASS</strong></li><li><code>health-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>health-probes</code>: <strong class='ok'>PASS</strong></li><li><code>security-and-correlation-headers</code>: <strong class='ok'>PASS</strong></li><li><code>unknown-route-problemdetails</code>: <strong class='ok'>PASS</strong></li><li><code>invalid-sort-rejected</code>: <strong class='ok'>PASS</strong></li><li><code>list-items</code>: <strong class='ok'>PASS</strong></li><li><code>negative-input</code>: <strong class='ok'>PASS</strong></li><li><code>create-item</code>: <strong class='ok'>PASS</strong></li><li><code>get-by-id</code>: <strong class='ok'>PASS</strong></li><li><code>etag-optimistic-concurrency</code>: <strong class='ok'>PASS</strong></li><li><code>update-item</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-001</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-002</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-003</code>: <strong class='ok'>PASS</strong></li><li><code>sqlite-file-created</code>: <strong class='ok'>PASS</strong></li><li><code>sqlite-restart-persistence</code>: <strong class='ok'>PASS</strong></li><li><code>profile-selected-capabilities</code>: <strong class='ok'>PASS</strong></li><li><code>profile-acceptance-contract</code>: <strong class='ok'>PASS</strong></li></ul></div><div><h4>Acceptance</h4><ul><li><code>AC-001</code> — Create a durable note: <strong class='ok'>PASS</strong></li><li><code>AC-002</code> — List durable notes: <strong class='ok'>PASS</strong></li><li><code>AC-003</code> — Expose health: <strong class='ok'>PASS</strong></li></ul></div></div></details><details class='card'><summary><strong>jobs-api</strong> — <span class='badge pass'>PASS</span> · 29 checks (0 NOT_RUN) · 39 snapshot files</summary><div class='grid2'><div><h4>Checks</h4><ul><li><code>secret-scan</code>: <strong class='ok'>PASS</strong></li><li><code>build</code>: <strong class='ok'>PASS</strong></li><li><code>dotnet-format</code>: <strong class='ok'>PASS</strong></li><li><code>dotnet-format-tests</code>: <strong class='ok'>PASS</strong></li><li><code>tests</code>: <strong class='ok'>PASS</strong></li><li><code>coverage-html-report</code>: <strong class='ok'>PASS</strong></li><li><code>release-publish</code>: <strong class='ok'>PASS</strong></li><li><code>dockerfile-lint</code>: <strong class='ok'>PASS</strong></li><li><code>docker-build</code>: <strong class='ok'>PASS</strong></li><li><code>docker-container-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>vulnerability-scan</code>: <strong class='ok'>PASS</strong></li><li><code>docs-and-compliance-present</code>: <strong class='ok'>PASS</strong></li><li><code>health-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>health-probes</code>: <strong class='ok'>PASS</strong></li><li><code>security-and-correlation-headers</code>: <strong class='ok'>PASS</strong></li><li><code>unknown-route-problemdetails</code>: <strong class='ok'>PASS</strong></li><li><code>invalid-sort-rejected</code>: <strong class='ok'>PASS</strong></li><li><code>list-items</code>: <strong class='ok'>PASS</strong></li><li><code>negative-input</code>: <strong class='ok'>PASS</strong></li><li><code>create-item</code>: <strong class='ok'>PASS</strong></li><li><code>get-by-id</code>: <strong class='ok'>PASS</strong></li><li><code>etag-optimistic-concurrency</code>: <strong class='ok'>PASS</strong></li><li><code>update-item</code>: <strong class='ok'>PASS</strong></li><li><code>job-submit-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-001</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-002</code>: <strong class='ok'>PASS</strong></li><li><code>worker-log-verification</code>: <strong class='ok'>PASS</strong></li><li><code>profile-selected-capabilities</code>: <strong class='ok'>PASS</strong></li><li><code>profile-acceptance-contract</code>: <strong class='ok'>PASS</strong></li></ul></div><div><h4>Acceptance</h4><ul><li><code>AC-001</code> — Submit a background job: <strong class='ok'>PASS</strong></li><li><code>AC-002</code> — Expose health: <strong class='ok'>PASS</strong></li></ul></div></div></details><details class='card'><summary><strong>orders-enterprise</strong> — <span class='badge pass'>PASS</span> · 43 checks (0 NOT_RUN) · 66 snapshot files</summary><div class='grid2'><div><h4>Checks</h4><ul><li><code>secret-scan</code>: <strong class='ok'>PASS</strong></li><li><code>build</code>: <strong class='ok'>PASS</strong></li><li><code>dotnet-format</code>: <strong class='ok'>PASS</strong></li><li><code>dotnet-format-tests</code>: <strong class='ok'>PASS</strong></li><li><code>tests</code>: <strong class='ok'>PASS</strong></li><li><code>coverage-html-report</code>: <strong class='ok'>PASS</strong></li><li><code>release-publish</code>: <strong class='ok'>PASS</strong></li><li><code>dockerfile-lint</code>: <strong class='ok'>PASS</strong></li><li><code>docker-build</code>: <strong class='ok'>PASS</strong></li><li><code>docker-container-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>vulnerability-scan</code>: <strong class='ok'>PASS</strong></li><li><code>docs-and-compliance-present</code>: <strong class='ok'>PASS</strong></li><li><code>health-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>health-probes</code>: <strong class='ok'>PASS</strong></li><li><code>security-and-correlation-headers</code>: <strong class='ok'>PASS</strong></li><li><code>otel-trace-header</code>: <strong class='ok'>PASS</strong></li><li><code>openapi-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>auth-negative</code>: <strong class='ok'>PASS</strong></li><li><code>auth-forbidden</code>: <strong class='ok'>PASS</strong></li><li><code>auth-positive</code>: <strong class='ok'>PASS</strong></li><li><code>unknown-route-problemdetails</code>: <strong class='ok'>PASS</strong></li><li><code>invalid-sort-rejected</code>: <strong class='ok'>PASS</strong></li><li><code>list-items</code>: <strong class='ok'>PASS</strong></li><li><code>negative-input</code>: <strong class='ok'>PASS</strong></li><li><code>create-item</code>: <strong class='ok'>PASS</strong></li><li><code>get-by-id</code>: <strong class='ok'>PASS</strong></li><li><code>etag-optimistic-concurrency</code>: <strong class='ok'>PASS</strong></li><li><code>update-item</code>: <strong class='ok'>PASS</strong></li><li><code>soft-delete-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>idempotency-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>tenant-isolation-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>audit-trail-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>job-submit-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-001</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-002</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-003</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-004</code>: <strong class='ok'>PASS</strong></li><li><code>e2e-smoke-script</code>: <strong class='ok'>PASS</strong></li><li><code>worker-log-verification</code>: <strong class='ok'>PASS</strong></li><li><code>sqlite-file-created</code>: <strong class='ok'>PASS</strong></li><li><code>sqlite-restart-persistence</code>: <strong class='ok'>PASS</strong></li><li><code>profile-selected-capabilities</code>: <strong class='ok'>PASS</strong></li><li><code>profile-acceptance-contract</code>: <strong class='ok'>PASS</strong></li></ul></div><div><h4>Acceptance</h4><ul><li><code>AC-001</code> — Create Order: <strong class='ok'>PASS</strong></li><li><code>AC-002</code> — List orders: <strong class='ok'>PASS</strong></li><li><code>AC-003</code> — Reject invalid input: <strong class='ok'>PASS</strong></li><li><code>AC-004</code> — Expose readiness health: <strong class='ok'>PASS</strong></li></ul></div></div></details><details class='card'><summary><strong>pg-api</strong> — <span class='badge pass'>PASS</span> · 30 checks (0 NOT_RUN) · 41 snapshot files</summary><div class='grid2'><div><h4>Checks</h4><ul><li><code>secret-scan</code>: <strong class='ok'>PASS</strong></li><li><code>build</code>: <strong class='ok'>PASS</strong></li><li><code>dotnet-format</code>: <strong class='ok'>PASS</strong></li><li><code>dotnet-format-tests</code>: <strong class='ok'>PASS</strong></li><li><code>tests</code>: <strong class='ok'>PASS</strong></li><li><code>coverage-html-report</code>: <strong class='ok'>PASS</strong></li><li><code>release-publish</code>: <strong class='ok'>PASS</strong></li><li><code>dockerfile-lint</code>: <strong class='ok'>PASS</strong></li><li><code>docker-build</code>: <strong class='ok'>PASS</strong></li><li><code>docker-container-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>vulnerability-scan</code>: <strong class='ok'>PASS</strong></li><li><code>docs-and-compliance-present</code>: <strong class='ok'>PASS</strong></li><li><code>health-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>health-probes</code>: <strong class='ok'>PASS</strong></li><li><code>security-and-correlation-headers</code>: <strong class='ok'>PASS</strong></li><li><code>unknown-route-problemdetails</code>: <strong class='ok'>PASS</strong></li><li><code>invalid-sort-rejected</code>: <strong class='ok'>PASS</strong></li><li><code>list-items</code>: <strong class='ok'>PASS</strong></li><li><code>negative-input</code>: <strong class='ok'>PASS</strong></li><li><code>create-item</code>: <strong class='ok'>PASS</strong></li><li><code>get-by-id</code>: <strong class='ok'>PASS</strong></li><li><code>etag-optimistic-concurrency</code>: <strong class='ok'>PASS</strong></li><li><code>update-item</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-001</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-002</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-003</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-004</code>: <strong class='ok'>PASS</strong></li><li><code>postgres-restart-persistence</code>: <strong class='ok'>PASS</strong></li><li><code>profile-selected-capabilities</code>: <strong class='ok'>PASS</strong></li><li><code>profile-acceptance-contract</code>: <strong class='ok'>PASS</strong></li></ul></div><div><h4>Acceptance</h4><ul><li><code>AC-001</code> — Create an item in PostgreSQL: <strong class='ok'>PASS</strong></li><li><code>AC-002</code> — List items from PostgreSQL: <strong class='ok'>PASS</strong></li><li><code>AC-003</code> — Reject invalid input: <strong class='ok'>PASS</strong></li><li><code>AC-004</code> — Expose readiness health probe: <strong class='ok'>PASS</strong></li></ul></div></div></details><details class='card'><summary><strong>products-api</strong> — <span class='badge pass'>PASS</span> · 31 checks (0 NOT_RUN) · 37 snapshot files</summary><div class='grid2'><div><h4>Checks</h4><ul><li><code>secret-scan</code>: <strong class='ok'>PASS</strong></li><li><code>build</code>: <strong class='ok'>PASS</strong></li><li><code>dotnet-format</code>: <strong class='ok'>PASS</strong></li><li><code>dotnet-format-tests</code>: <strong class='ok'>PASS</strong></li><li><code>tests</code>: <strong class='ok'>PASS</strong></li><li><code>coverage-html-report</code>: <strong class='ok'>PASS</strong></li><li><code>release-publish</code>: <strong class='ok'>PASS</strong></li><li><code>dockerfile-lint</code>: <strong class='ok'>PASS</strong></li><li><code>docker-build</code>: <strong class='ok'>PASS</strong></li><li><code>docker-container-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>vulnerability-scan</code>: <strong class='ok'>PASS</strong></li><li><code>docs-and-compliance-present</code>: <strong class='ok'>PASS</strong></li><li><code>health-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>health-probes</code>: <strong class='ok'>PASS</strong></li><li><code>security-and-correlation-headers</code>: <strong class='ok'>PASS</strong></li><li><code>unknown-route-problemdetails</code>: <strong class='ok'>PASS</strong></li><li><code>invalid-sort-rejected</code>: <strong class='ok'>PASS</strong></li><li><code>list-items</code>: <strong class='ok'>PASS</strong></li><li><code>negative-input</code>: <strong class='ok'>PASS</strong></li><li><code>create-item</code>: <strong class='ok'>PASS</strong></li><li><code>get-by-id</code>: <strong class='ok'>PASS</strong></li><li><code>etag-optimistic-concurrency</code>: <strong class='ok'>PASS</strong></li><li><code>update-item</code>: <strong class='ok'>PASS</strong></li><li><code>soft-delete-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-001</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-002</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-003</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-004</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-005</code>: <strong class='ok'>PASS</strong></li><li><code>profile-selected-capabilities</code>: <strong class='ok'>PASS</strong></li><li><code>profile-acceptance-contract</code>: <strong class='ok'>PASS</strong></li></ul></div><div><h4>Acceptance</h4><ul><li><code>AC-001</code> — Create a product with valid name and price: <strong class='ok'>PASS</strong></li><li><code>AC-002</code> — List products: <strong class='ok'>PASS</strong></li><li><code>AC-003</code> — Reject invalid input: <strong class='ok'>PASS</strong></li><li><code>AC-004</code> — Expose health: <strong class='ok'>PASS</strong></li><li><code>AC-005</code> — Soft-delete a product: <strong class='ok'>PASS</strong></li></ul></div></div></details><details class='card'><summary><strong>python-catalog</strong> — <span class='badge pass'>PASS</span> · 21 checks (0 NOT_RUN) · 13 snapshot files</summary><div class='grid2'><div><h4>Checks</h4><ul><li><code>secret-scan</code>: <strong class='ok'>PASS</strong></li><li><code>python-compile</code>: <strong class='ok'>PASS</strong></li><li><code>python-tests</code>: <strong class='ok'>PASS</strong></li><li><code>dockerfile-lint</code>: <strong class='ok'>PASS</strong></li><li><code>docker-build</code>: <strong class='ok'>PASS</strong></li><li><code>docker-container-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>health-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>health-probes</code>: <strong class='ok'>PASS</strong></li><li><code>security-and-correlation-headers</code>: <strong class='ok'>PASS</strong></li><li><code>unknown-route-problemdetails</code>: <strong class='ok'>PASS</strong></li><li><code>method-not-allowed-problemdetails</code>: <strong class='ok'>PASS</strong></li><li><code>invalid-sort-rejected</code>: <strong class='ok'>PASS</strong></li><li><code>get-by-id</code>: <strong class='ok'>PASS</strong></li><li><code>etag-optimistic-concurrency</code>: <strong class='ok'>PASS</strong></li><li><code>update-item</code>: <strong class='ok'>PASS</strong></li><li><code>idempotency-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-001</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-002</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-003</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-004</code>: <strong class='ok'>PASS</strong></li><li><code>e2e-smoke-script</code>: <strong class='ok'>PASS</strong></li></ul></div><div><h4>Acceptance</h4><ul><li><code>AC-001</code> — Expose health probe: <strong class='ok'>PASS</strong></li><li><code>AC-002</code> — List catalog items: <strong class='ok'>PASS</strong></li><li><code>AC-003</code> — Create valid catalog item with idempotency key: <strong class='ok'>PASS</strong></li><li><code>AC-004</code> — Reject multi-field invalid input: <strong class='ok'>PASS</strong></li></ul></div></div></details><details class='card'><summary><strong>secure-api</strong> — <span class='badge pass'>PASS</span> · 33 checks (0 NOT_RUN) · 38 snapshot files</summary><div class='grid2'><div><h4>Checks</h4><ul><li><code>secret-scan</code>: <strong class='ok'>PASS</strong></li><li><code>build</code>: <strong class='ok'>PASS</strong></li><li><code>dotnet-format</code>: <strong class='ok'>PASS</strong></li><li><code>dotnet-format-tests</code>: <strong class='ok'>PASS</strong></li><li><code>tests</code>: <strong class='ok'>PASS</strong></li><li><code>coverage-html-report</code>: <strong class='ok'>PASS</strong></li><li><code>release-publish</code>: <strong class='ok'>PASS</strong></li><li><code>dockerfile-lint</code>: <strong class='ok'>PASS</strong></li><li><code>docker-build</code>: <strong class='ok'>PASS</strong></li><li><code>docker-container-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>vulnerability-scan</code>: <strong class='ok'>PASS</strong></li><li><code>docs-and-compliance-present</code>: <strong class='ok'>PASS</strong></li><li><code>health-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>health-probes</code>: <strong class='ok'>PASS</strong></li><li><code>security-and-correlation-headers</code>: <strong class='ok'>PASS</strong></li><li><code>auth-negative</code>: <strong class='ok'>PASS</strong></li><li><code>auth-forbidden</code>: <strong class='ok'>PASS</strong></li><li><code>auth-positive</code>: <strong class='ok'>PASS</strong></li><li><code>unknown-route-problemdetails</code>: <strong class='ok'>PASS</strong></li><li><code>invalid-sort-rejected</code>: <strong class='ok'>PASS</strong></li><li><code>list-items</code>: <strong class='ok'>PASS</strong></li><li><code>negative-input</code>: <strong class='ok'>PASS</strong></li><li><code>create-item</code>: <strong class='ok'>PASS</strong></li><li><code>get-by-id</code>: <strong class='ok'>PASS</strong></li><li><code>etag-optimistic-concurrency</code>: <strong class='ok'>PASS</strong></li><li><code>update-item</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-001</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-002</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-003</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-004</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-005</code>: <strong class='ok'>PASS</strong></li><li><code>profile-selected-capabilities</code>: <strong class='ok'>PASS</strong></li><li><code>profile-acceptance-contract</code>: <strong class='ok'>PASS</strong></li></ul></div><div><h4>Acceptance</h4><ul><li><code>AC-001</code> — Create an authenticated document: <strong class='ok'>PASS</strong></li><li><code>AC-002</code> — List authenticated documents: <strong class='ok'>PASS</strong></li><li><code>AC-003</code> — Reject invalid input: <strong class='ok'>PASS</strong></li><li><code>AC-004</code> — Expose health: <strong class='ok'>PASS</strong></li><li><code>AC-005</code> — Reject unauthenticated access: <strong class='ok'>PASS</strong></li></ul></div></div></details><details class='card'><summary><strong>users-api</strong> — <span class='badge pass'>PASS</span> · 29 checks (0 NOT_RUN) · 37 snapshot files</summary><div class='grid2'><div><h4>Checks</h4><ul><li><code>secret-scan</code>: <strong class='ok'>PASS</strong></li><li><code>build</code>: <strong class='ok'>PASS</strong></li><li><code>dotnet-format</code>: <strong class='ok'>PASS</strong></li><li><code>dotnet-format-tests</code>: <strong class='ok'>PASS</strong></li><li><code>tests</code>: <strong class='ok'>PASS</strong></li><li><code>coverage-html-report</code>: <strong class='ok'>PASS</strong></li><li><code>release-publish</code>: <strong class='ok'>PASS</strong></li><li><code>dockerfile-lint</code>: <strong class='ok'>PASS</strong></li><li><code>docker-build</code>: <strong class='ok'>PASS</strong></li><li><code>docker-container-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>vulnerability-scan</code>: <strong class='ok'>PASS</strong></li><li><code>docs-and-compliance-present</code>: <strong class='ok'>PASS</strong></li><li><code>health-smoke</code>: <strong class='ok'>PASS</strong></li><li><code>health-probes</code>: <strong class='ok'>PASS</strong></li><li><code>security-and-correlation-headers</code>: <strong class='ok'>PASS</strong></li><li><code>unknown-route-problemdetails</code>: <strong class='ok'>PASS</strong></li><li><code>invalid-sort-rejected</code>: <strong class='ok'>PASS</strong></li><li><code>list-items</code>: <strong class='ok'>PASS</strong></li><li><code>negative-input</code>: <strong class='ok'>PASS</strong></li><li><code>create-item</code>: <strong class='ok'>PASS</strong></li><li><code>get-by-id</code>: <strong class='ok'>PASS</strong></li><li><code>etag-optimistic-concurrency</code>: <strong class='ok'>PASS</strong></li><li><code>update-item</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-001</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-002</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-003</code>: <strong class='ok'>PASS</strong></li><li><code>acceptance-AC-004</code>: <strong class='ok'>PASS</strong></li><li><code>profile-selected-capabilities</code>: <strong class='ok'>PASS</strong></li><li><code>profile-acceptance-contract</code>: <strong class='ok'>PASS</strong></li></ul></div><div><h4>Acceptance</h4><ul><li><code>AC-001</code> — Create a user with valid name and email: <strong class='ok'>PASS</strong></li><li><code>AC-002</code> — List users: <strong class='ok'>PASS</strong></li><li><code>AC-003</code> — Reject invalid input: <strong class='ok'>PASS</strong></li><li><code>AC-004</code> — Expose health: <strong class='ok'>PASS</strong></li></ul></div></div></details>
+    </section>
+  </div>
+  <script>
+    const input = document.getElementById('filter');
+    const rows = Array.from(document.querySelectorAll('#matrix-body tr'));
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      rows.forEach(r => { r.style.display = r.dataset.name.toLowerCase().includes(q) ? '' : 'none'; });
+    });
+  </script>
+</body>
+</html>
