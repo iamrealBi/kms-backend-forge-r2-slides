@@ -598,7 +598,7 @@
             <div class="flow-arrow">→</div>
             <div class="flow-box emerald">
               <div class="fb-num">Bước 4</div>
-              <div class="fb-title">Máy tự kiểm tra</div>
+              <div class="fb-title">Tự kiểm tra &amp; Báo cáo</div>
               <div class="fb-sub"><button class="fl" data-file="verifier-py">verifier.py</button> <button class="fl" data-file="report-renderer-py">report_renderer.py</button></div>
             </div>
           </div>
@@ -609,102 +609,42 @@
       </div>
     </section>
 
-    <!-- SLIDE 3: SUBMISSION REPO FOLDER STRUCTURE & 5 SKILLS -->
-    <section class="slide" data-title="Cấu trúc thư mục bài nộp & 5 Skills điều phối">
+    <!-- SLIDE 3: 2-LAYER ARCHITECTURE (HOW IT WORKS FIRST!) -->
+    <section class="slide" data-title="Cách hệ thống chạy: Kiến trúc 2 lớp (Claude + Python CLI)">
       <div class="s-top">
-        <span>02 · Cấu trúc thư mục bài nộp (<code class="c">kms-backend-forge/</code>)</span>
+        <span>02 · Cách hệ thống chạy (Kiến trúc 2 lớp)</span>
         <div class="s-top-right">
-          <span class="s-tag">479 files · 0 thư viện ngoài</span>
-          <span class="s-time">⏱ 1:45 - 2:50</span>
+          <span class="s-tag">AI hiểu đề · Python giữ luật</span>
+          <span class="s-time">⏱ 1:45 - 2:35</span>
         </div>
       </div>
       <div class="s-body">
-        <h2>7 thư mục gọn rõ - 5 Skills của Claude nối khớp 1-1 với 5 lệnh CLI</h2>
-        <div class="split-50">
-          <div class="tree-win">
-            <div class="tree-bar">
-              <div class="dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#22c55e"></i></div>
-              <span>kms-backend-forge/ (bấm tên file để xem code)</span>
-            </div>
-            <pre class="tree-body"><span class="fn">kms-backend-forge/</span>
-├── <span class="str">.claude/</span>        <span class="cm"># </span><button class="fl tree-fl str-c" data-file="ship-backend">ship-backend.md</button><span class="cm"> + 5 Skills</span>
-├── <span class="hi">packs/</span>          <span class="cm"># 21 khối (</span><button class="fl tree-fl hi-c" data-file="manifest-sqlite">manifest</button><span class="cm">) · </span><button class="fl tree-fl hi-c" data-file="standards-json">65 chuẩn</button>
-├── <span class="kw">src/kmsforge/</span>   <span class="cm"># Bộ máy Python thuần</span>
-│   ├── <button class="fl tree-fl kw-c" data-file="main-py">__main__.py</button> <span class="cm">#   Cửa vào CLI + clean()</span>
-│   ├── <button class="fl tree-fl kw-c" data-file="choices-py">choices.py</button>  <span class="cm">#   Dịch Sheet 1 → request.json</span>
-│   ├── <button class="fl tree-fl kw-c" data-file="models-py">models.py</button>   <span class="cm">#   Validate input · chuẩn LF</span>
-│   ├── <button class="fl tree-fl kw-c" data-file="planner-py">planner.py</button>  <span class="cm">#   Phủ định · requires · conflicts</span>
-│   ├── <button class="fl tree-fl kw-c" data-file="dotnet-py">generators/</button> <span class="cm">#   dotnet · python · compliance</span>
-│   └── <button class="fl tree-fl kw-c" data-file="verifier-py">verifier.py</button> <span class="cm">#   5 vòng check · scan · dashboard</span>
-├── <span class="fn">examples/</span>       <span class="cm"># 9 mẫu (</span><button class="fl tree-fl" data-file="ex-request">request.json</button><span class="cm"> + generated/)</span>
-├── <span class="hi">reports/final/</span>  <span class="cm"># 22 JSON + review-dashboard.html</span>
-├── <span class="str">tests/ &amp; probes/</span><span class="cm"># 44 tests + 3 probes tự kiểm tra</span>
-└── <span class="kw">ai-inputs/</span> + <button class="fl tree-fl hi-c" data-file="judges-guide">JUDGES_GUIDE.md</button></pre>
-          </div>
-
-          <div class="card" style="gap: 1vh; justify-content: center;">
-            <h3>5 Skills của Claude nối khớp 5 lệnh CLI</h3>
-            <div class="ring-stack">
-              <div class="ring-row" style="grid-template-columns: 112px 1fr;">
-                <div class="ring-badge">from-choices</div>
-                <div class="ring-text"><strong>1. <button class="fl" data-file="skill-discover">discover-requirements</button></strong><span>Đọc mô tả / dịch <button class="fl" data-file="ex-choices">choices.json</button> → chốt yêu cầu (Duyệt 1)</span></div>
-              </div>
-              <div class="ring-row r4" style="grid-template-columns: 112px 1fr;">
-                <div class="ring-badge">plan</div>
-                <div class="ring-text"><strong>2. <button class="fl" data-file="skill-plan">plan-architecture</button></strong><span>Chọn khối phù hợp, báo xung đột sớm (Duyệt 2)</span></div>
-              </div>
-              <div class="ring-row r2" style="grid-template-columns: 112px 1fr;">
-                <div class="ring-badge">generate</div>
-                <div class="ring-text"><strong>3. <button class="fl" data-file="skill-generate">generate-backend</button></strong><span>Gọi <button class="fl" data-file="dotnet-py">dotnet.py</button> / <button class="fl" data-file="python-gen-py">python_stdlib.py</button> sinh code &amp; docs</span></div>
-              </div>
-              <div class="ring-row r3" style="grid-template-columns: 112px 1fr;">
-                <div class="ring-badge">verify + audit</div>
-                <div class="ring-text"><strong>4. <button class="fl" data-file="skill-verify">verify-backend</button></strong><span>Chạy 5 vòng <button class="fl" data-file="verifier-py">verifier.py</button> + soi file 65 chuẩn</span></div>
-              </div>
-              <div class="ring-row r5" style="grid-template-columns: 112px 1fr;">
-                <div class="ring-badge">dashboard</div>
-                <div class="ring-text"><strong>5. <button class="fl" data-file="skill-review">review-compliance</button></strong><span>Gom báo cáo JSON ra 1 file HTML mở offline</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="s-foot">
-        <span>Trong examples/: request.json / choices.json là input mẫu; chỉ thư mục con generated/ là code sinh ra</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 4: 2-LAYER ARCHITECTURE -->
-    <section class="slide" data-title="Kiến trúc 2 lớp: Claude Code + Python CLI">
-      <div class="s-top">
-        <span>03 · Luồng phối hợp AI &amp; Python CLI</span>
-        <div class="s-top-right">
-          <span class="s-tag">AI hiểu đề · Python check luật</span>
-          <span class="s-time">⏱ 2:50 - 3:40</span>
-        </div>
-      </div>
-      <div class="s-body">
-        <h2>Tách 2 lớp: Claude lo giao tiếp &amp; xin duyệt → Python CLI lắp code &amp; giữ luật</h2>
+        <h2>Tách 2 lớp: Claude lo giao tiếp &amp; xin duyệt → Python CLI giữ luật &amp; tạo code</h2>
         <div class="split-44">
-          <div class="card" style="gap: 1.4vh; justify-content: space-between;">
-            <div style="border: 1.5px dashed rgba(45,212,191,0.6); border-radius: 12px; padding: 1.25vh 1vw; background: rgba(45,212,191,0.07);">
+          <div class="card" style="gap: 1vh; justify-content: center;">
+            <div style="border: 1.5px dashed rgba(45,212,191,0.6); border-radius: 12px; padding: 1.35vh 1.05vw; background: rgba(45,212,191,0.07);">
               <h3 style="margin-bottom: 0.85vh;">Lớp 1 · Claude (<button class="fl" data-file="ship-backend">/ship-backend</button>)</h3>
-              <div class="flow-row" style="gap: 0.35vw;">
-                <div class="flow-box blue" style="padding: 0.85vh 0.3vw;"><div class="fb-title" style="font-size: clamp(12px,0.98vw,14.5px);">1. Discover</div></div>
+              <div class="flow-row" style="gap: 0.35vw; margin-bottom: 0.85vh;">
+                <div class="flow-box blue" style="padding: 0.85vh 0.3vw;"><div class="fb-title" style="font-size: clamp(12px,0.98vw,14.5px);">1. Hiểu đề</div></div>
                 <div class="flow-arrow" style="font-size: 16px;">→</div>
                 <div class="flow-box amber" style="padding: 0.85vh 0.3vw;"><div class="fb-title" style="font-size: clamp(12px,0.98vw,14.5px);">🛑 Duyệt 1</div></div>
                 <div class="flow-arrow" style="font-size: 16px;">→</div>
-                <div class="flow-box blue" style="padding: 0.85vh 0.3vw;"><div class="fb-title" style="font-size: clamp(12px,0.98vw,14.5px);">2. Plan</div></div>
+                <div class="flow-box blue" style="padding: 0.85vh 0.3vw;"><div class="fb-title" style="font-size: clamp(12px,0.98vw,14.5px);">2. Lên kế hoạch</div></div>
                 <div class="flow-arrow" style="font-size: 16px;">→</div>
                 <div class="flow-box amber" style="padding: 0.85vh 0.3vw;"><div class="fb-title" style="font-size: clamp(12px,0.98vw,14.5px);">🛑 Duyệt 2</div></div>
               </div>
+              <p style="font-size: clamp(13.2px, 1.04vw, 16px); color: var(--muted);">Đọc mô tả tự nhiên (kể cả gõ sai chính tả) → dịch ra <code class="c">request.json</code> và bắt buộc dừng chờ người xác nhận 2 lần.</p>
             </div>
 
-            <div style="border: 1px solid rgba(96,165,250,0.5); border-radius: 12px; padding: 1.35vh 1.1vw; background: rgba(96,165,250,0.07); flex:1; display:flex; flex-direction:column; justify-content:center;">
-              <h3 style="color: var(--blue); margin-bottom: 0.85vh;">Lớp 2 · Python CLI (<button class="fl" data-file="main-py">src/kmsforge/</button>)</h3>
+            <div style="text-align:center; color: var(--teal); font-weight: 800; font-size: clamp(13px, 1.02vw, 15.5px); letter-spacing: 0.02em;">
+              ↓ Chỉ gọi xuống lệnh Python bên dưới (không tự viết thêm nghiệp vụ)
+            </div>
+
+            <div style="border: 1px solid rgba(96,165,250,0.5); border-radius: 12px; padding: 1.4vh 1.1vw; background: rgba(96,165,250,0.07);">
+              <h3 style="color: var(--blue); margin-bottom: 0.8vh;">Lớp 2 · Python CLI (<button class="fl" data-file="main-py">src/kmsforge/</button>)</h3>
               <ul class="pts">
-                <li><strong>Dùng Claude vẫn qua CLI:</strong> Claude chỉ dịch yêu cầu &amp; gọi lệnh Python, không tự viết thêm nghiệp vụ riêng.</li>
-                <li><strong>Chạy offline (0% AI):</strong> Lặp <code class="c">fields</code> + 21 công tắc <code class="c">if</code>, chạy lại khớp <strong>7/7 SHA-256</strong>.</li>
+                <li><strong>Luôn kiểm tra lại luật:</strong> Lỡ bước 1 điền trùng 2 DB hay sai cấu trúc thì Python chặn ngay.</li>
+                <li><strong>Chạy độc lập offline (0% AI):</strong> Chạy lại nhiều lần vẫn khớp từng byte (<strong>7/7 SHA-256</strong>).</li>
                 <li><strong>Cài đặt gọn:</strong> Không cần MCP server ngoài, giải nén là chạy luôn.</li>
               </ul>
             </div>
@@ -720,7 +660,72 @@
         </div>
       </div>
       <div class="s-foot">
-        <span>Vừa giữ độ nhanh khi trò chuyện với AI, vừa giữ được kết quả sinh ra luôn đều tay</span>
+        <span>Vừa giữ độ nhanh khi trò chuyện với AI, vừa bảo đảm kết quả sinh ra luôn đều tay</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: SUBMISSION REPO FOLDER STRUCTURE & 5 SKILLS (WHERE THOSE 2 LAYERS LIVE!) -->
+    <section class="slide" data-title="Bản đồ gói nộp: 7 thư mục & 5 Skills khớp 5 lệnh CLI">
+      <div class="s-top">
+        <span>03 · 2 lớp đó nằm ở đâu trong gói nộp? (<code class="c">kms-backend-forge/</code>)</span>
+        <div class="s-top-right">
+          <span class="s-tag">479 files · 0 thư viện ngoài</span>
+          <span class="s-time">⏱ 2:35 - 3:40</span>
+        </div>
+      </div>
+      <div class="s-body">
+        <h2>7 thư mục gọn rõ - 5 Skills ở Lớp 1 nối khớp 1-1 với 5 lệnh CLI ở Lớp 2</h2>
+        <div class="split-50">
+          <div class="tree-win">
+            <div class="tree-bar">
+              <div class="dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#22c55e"></i></div>
+              <span>kms-backend-forge/ (bấm tên file để xem code)</span>
+            </div>
+            <pre class="tree-body"><span class="fn">kms-backend-forge/</span>
+├── <span class="str">.claude/</span>        <span class="cm"># Lớp 1: </span><button class="fl tree-fl str-c" data-file="ship-backend">ship-backend.md</button><span class="cm"> + 5 Skills</span>
+├── <span class="hi">packs/</span>          <span class="cm"># Lớp 2: 21 khối (</span><button class="fl tree-fl hi-c" data-file="manifest-sqlite">manifest</button><span class="cm">) · </span><button class="fl tree-fl hi-c" data-file="standards-json">65 chuẩn</button>
+├── <span class="kw">src/kmsforge/</span>   <span class="cm"># Lớp 2: Bộ máy Python thuần</span>
+│   ├── <button class="fl tree-fl kw-c" data-file="main-py">__main__.py</button> <span class="cm">#   Cửa vào CLI + clean()</span>
+│   ├── <button class="fl tree-fl kw-c" data-file="choices-py">choices.py</button>  <span class="cm">#   Dịch Sheet 1 → request.json</span>
+│   ├── <button class="fl tree-fl kw-c" data-file="models-py">models.py</button>   <span class="cm">#   Validate input · chuẩn LF</span>
+│   ├── <button class="fl tree-fl kw-c" data-file="planner-py">planner.py</button>  <span class="cm">#   Phủ định · requires · conflicts</span>
+│   ├── <button class="fl tree-fl kw-c" data-file="dotnet-py">generators/</button> <span class="cm">#   dotnet · python · compliance</span>
+│   └── <button class="fl tree-fl kw-c" data-file="verifier-py">verifier.py</button> <span class="cm">#   5 vòng check · scan · dashboard</span>
+├── <span class="fn">examples/</span>       <span class="cm"># 9 mẫu (</span><button class="fl tree-fl" data-file="ex-request">request.json</button><span class="cm"> + generated/)</span>
+├── <span class="hi">reports/final/</span>  <span class="cm"># 22 JSON + review-dashboard.html</span>
+├── <span class="str">tests/ &amp; probes/</span><span class="cm"># 44 tests + 3 probes tự kiểm tra</span>
+└── <span class="kw">ai-inputs/</span> + <button class="fl tree-fl hi-c" data-file="judges-guide">JUDGES_GUIDE.md</button></pre>
+          </div>
+
+          <div class="card" style="gap: 1vh; justify-content: center;">
+            <h3>5 Skills (Lớp 1) nối khớp 5 lệnh CLI (Lớp 2)</h3>
+            <div class="ring-stack">
+              <div class="ring-row" style="grid-template-columns: 112px 1fr;">
+                <div class="ring-badge">from-choices</div>
+                <div class="ring-text"><strong>1. <button class="fl" data-file="skill-discover">discover-requirements</button></strong><span>Dịch yêu cầu / <button class="fl" data-file="ex-choices">choices.json</button> → chốt đề (Duyệt 1)</span></div>
+              </div>
+              <div class="ring-row r4" style="grid-template-columns: 112px 1fr;">
+                <div class="ring-badge">plan</div>
+                <div class="ring-text"><strong>2. <button class="fl" data-file="skill-plan">plan-architecture</button></strong><span>Chọn khối phù hợp, báo xung đột sớm (Duyệt 2)</span></div>
+              </div>
+              <div class="ring-row r2" style="grid-template-columns: 112px 1fr;">
+                <div class="ring-badge">generate</div>
+                <div class="ring-text"><strong>3. <button class="fl" data-file="skill-generate">generate-backend</button></strong><span>Gọi <button class="fl" data-file="dotnet-py">dotnet.py</button> / <button class="fl" data-file="python-gen-py">python_stdlib.py</button> sinh code</span></div>
+              </div>
+              <div class="ring-row r3" style="grid-template-columns: 112px 1fr;">
+                <div class="ring-badge">verify + audit</div>
+                <div class="ring-text"><strong>4. <button class="fl" data-file="skill-verify">verify-backend</button></strong><span>Chạy 5 vòng <button class="fl" data-file="verifier-py">verifier.py</button> + soi file 65 chuẩn</span></div>
+              </div>
+              <div class="ring-row r5" style="grid-template-columns: 112px 1fr;">
+                <div class="ring-badge">dashboard</div>
+                <div class="ring-text"><strong>5. <button class="fl" data-file="skill-review">review-compliance</button></strong><span>Gom báo cáo JSON ra 1 file HTML mở offline</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>Trong examples/: request.json / choices.json là input mẫu; chỉ thư mục con generated/ là code sinh ra</span>
       </div>
     </section>
 
@@ -840,7 +845,7 @@
         <h2>Không phải khung rỗng: mở <code class="c">orders-enterprise</code> ra là đủ API, DB, Test &amp; Tài liệu</h2>
 
         <div class="grid-2" style="flex:1; gap: 1.25vw;">
-          <div class="card teal" style="justify-content: space-between;">
+          <div class="card teal" style="justify-content: center; gap: 1.4vh;">
             <div>
               <h3>1. Dữ liệu &amp; API theo đúng cột bạn khai báo</h3>
               <p>Khai 3 cột <code class="c">customerName</code>, <code class="c">email</code>, <code class="c">total</code> trong <button class="fl" data-file="ex-request">request.json</button> → công cụ tự sinh đồng bộ bảng dữ liệu, kiểm tra đầu vào, câu SQL và đủ 4 API thêm/xem/sửa/xóa.</p>
@@ -853,7 +858,7 @@
             </div>
           </div>
 
-          <div class="card blue" style="justify-content: space-between;">
+          <div class="card blue" style="justify-content: center; gap: 1.4vh;">
             <div>
               <h3 style="color: var(--blue);">2. Các lớp bảo vệ lắp sẵn theo thứ tự</h3>
               <p>Mỗi request đi qua tuần tự: gắn mã log → chặn file quá lớn → kiểm tra API Key → giới hạn lượt gọi → tách dữ liệu theo tenant → chống gửi trùng → vào API xử lý.</p>
@@ -864,7 +869,7 @@
             </div>
           </div>
 
-          <div class="card amber" style="justify-content: space-between;">
+          <div class="card amber" style="justify-content: center; gap: 1vh;">
             <div>
               <h3 style="color: var(--amber);">3. Gọi thử API thật trông ra sao?</h3>
               <div class="api-demo">
@@ -875,7 +880,7 @@
             </div>
           </div>
 
-          <div class="card emerald" style="justify-content: space-between;">
+          <div class="card emerald" style="justify-content: center; gap: 1.4vh;">
             <div>
               <h3 style="color: var(--emerald);">4. Đủ bộ vận hành, CI &amp; tài liệu đi kèm</h3>
               <p>Không chỉ sinh code chạy API, mà tự tạo luôn bộ Docker, GitHub CI, test tự động, sơ đồ kiến trúc, bảng đối chiếu 65 tiêu chuẩn và 3 hướng dẫn xử lý sự cố.</p>

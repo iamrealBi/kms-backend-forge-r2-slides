@@ -55,15 +55,15 @@
     </div>
 
     <div class="card">
-      <div class="card-head"><strong>Slide 3 · 7 thư mục bài nộp &amp; 5 Skills điều phối</strong><span class="tm">1:45 - 2:50</span></div>
-      <div class="say">Gói nộp kms-backend-forge/ chia 7 thư mục gọn rõ: .claude/ chứa lệnh /ship-backend và 5 skills; packs/ chứa 21 khối và file 65 chuẩn; src/kmsforge/ là bộ máy Python thuần đi qua 1 cửa __main__.py; examples/ chứa 9 mẫu (input mẫu và thư mục output generated/); reports/final/ lưu sẵn Dashboard; tests/ + probes/ tự test công cụ; cộng ai-inputs/ và JUDGES_GUIDE.md. Nhìn sang phải, 5 skills của Claude đi nối tiếp rất mượt và khớp 1-1 với 5 lệnh CLI: (1) discover-requirements dịch yêu cầu/choices.json sang request.json rồi dừng duyệt lần 1; (2) plan-architecture chọn khối và chặn xung đột rồi dừng duyệt lần 2; (3) generate-backend gọi Python sinh code; (4) verify-backend chạy kiểm tra 5 vòng và soi 65 chuẩn; (5) review-compliance xuất Dashboard offline và tóm tắt báo cáo.</div>
-      <div class="note">💡 Có thể bấm thử nút __main__.py 2 giây rồi Esc để mọi người thấy tính năng mở code ngay trên slide.</div>
+      <div class="card-head"><strong>Slide 3 · Cách hệ thống chạy (Kiến trúc 2 lớp)</strong><span class="tm">1:45 - 2:35</span></div>
+      <div class="say">Để vận hành gọn 4 bước đó mà không lệ thuộc hoàn toàn vào AI, em tách làm 2 lớp rõ ràng. Lớp 1 ở trên là Claude Code chạy /ship-backend để đọc hiểu mô tả tự nhiên và bắt buộc dừng 2 lần chờ người xác nhận (approve requirements và approve architecture). Mũi tên đi xuống Lớp 2 là bộ CLI Python thuần đứng phía sau: kể cả khi dùng với Claude thì AI cũng chỉ dịch đề rồi gọi xuống lệnh Python chứ không tự viết thêm nghiệp vụ riêng; lỡ bước 1 điền trùng 2 DB thì Python chặn ngay. Còn chạy thuần CLI (0% AI) thì giải nén chạy offline luôn không cần MCP server ngoài, chạy lại khớp 7/7 SHA-256.</div>
+      <div class="note">💡 Chỉ Lớp 1 → mũi tên xuống → Lớp 2; bấm phóng to ảnh choices.json + ship-backend.md 3 giây rồi Esc.</div>
     </div>
 
     <div class="card">
-      <div class="card-head"><strong>Slide 4 · Kiến trúc 2 lớp: Claude + Python CLI</strong><span class="tm">2:50 - 3:40</span></div>
-      <div class="say">Em tách rõ 2 lớp. Lớp 1 là Claude Code chạy /ship-backend để đọc hiểu mô tả tự nhiên và bắt buộc dừng 2 lần chờ người xác nhận (approve requirements và approve architecture). Lớp 2 là bộ CLI Python thuần đứng phía sau: kể cả khi dùng với Claude thì AI cũng chỉ dịch đề rồi gọi đúng lệnh Python chứ không tự viết thêm nghiệp vụ riêng; lỡ bước 1 điền trùng 2 DB thì Python chặn lại ngay. Còn chạy thuần bằng CLI (0% AI) thì giải nén chạy offline luôn không cần MCP server ngoài, chạy lại khớp 7/7 SHA-256.</div>
-      <div class="note">💡 Bấm phóng to ảnh choices.json + ship-backend.md 3 giây rồi Esc.</div>
+      <div class="card-head"><strong>Slide 4 · 2 lớp nằm ở đâu? 7 thư mục &amp; 5 Skills</strong><span class="tm">2:35 - 3:40</span></div>
+      <div class="say">Vừa rồi là cách chạy 2 lớp; mở gói nộp kms-backend-forge/ ra thì 2 lớp đó nằm gọn trong 7 thư mục: .claude/ chính là Lớp 1 (chứa /ship-backend và 5 skills); packs/ và src/kmsforge/ chính là Lớp 2 (21 khối, file 65 chuẩn và bộ máy Python thuần đi qua 1 cửa __main__.py); cùng examples/ (9 mẫu), reports/final/ (Dashboard), tests/ + probes/, ai-inputs/ và JUDGES_GUIDE.md. Bên phải, 4 bước lớn (tách riêng bước chạy check và bước xuất báo cáo) thành 5 skills của Claude nối khớp 1-1 với 5 lệnh CLI: (1) discover-requirements → from-choices (Duyệt 1); (2) plan-architecture → plan (Duyệt 2); (3) generate-backend → generate; (4) verify-backend → verify + audit; (5) review-compliance → dashboard.</div>
+      <div class="note">💡 Có thể bấm thử nút __main__.py 2 giây rồi Esc để mọi người thấy tính năng mở code ngay trên slide.</div>
     </div>
 
     <div class="card">
