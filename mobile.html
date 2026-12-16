@@ -36,7 +36,7 @@
       <p>KMS Backend Forge v2.0.0 · Góc nhìn người làm Low-Code &amp; hay vibe code</p>
       <div class="quick-links">
         <a href="index.html">🎞️ Slide chiếu</a>
-        <a href="giao-an.html#transcript-10p">🎤 Full Transcript &amp; 15 Q&amp;A</a>
+        <a href="giao-an.html#transcript-10p">🎤 Full Transcript &amp; 17 Q&amp;A</a>
         <a href="giao-an.html">📚 Giáo án 12 lớp</a>
         <a href="dashboard.html">📊 Dashboard 9 mẫu</a>
       </div>
@@ -109,14 +109,15 @@
     </div>
 
     <div class="card">
-      <div class="card-head"><strong>🛡️ Bỏ túi nhanh 7 câu Q&amp;A hóc búa (bấm link để xem sâu)</strong><span class="tm">Q&amp;A 5p</span></div>
-      <div class="qa"><strong>1. 21 khối từ đâu ra &amp; sao lắp offline được?</strong> 3 khối lõi + 18 mục bật/tắt lấy thẳng từ Sheet 1 Project Choices (mở <code>choices.py</code>). Chạy offline nhờ lặp <code>fields</code> + 21 công tắc <code>if</code>. Chỉ sinh khung cơ bản chạy thật, không sinh nghiệp vụ riêng. → <a href="giao-an.html#lop-05">Xem Lớp 5</a></div>
-      <div class="qa"><strong>2. Chạy Python (0% AI) thì vai trò AI ở đâu?</strong> AI làm đúng 2 chỗ mạnh nhất: lúc xây dựng &amp; tự phản biện bộ khung (22 bước trong <code>ai-inputs/</code>) và Lớp 1 đọc hiểu yêu cầu tự nhiên / dừng duyệt 2 lần. Python giữ phần ép luật &amp; sinh code để 100 lần chạy giống hệt nhau. → <a href="giao-an.html#lop-12">Xem Lớp 12</a></div>
-      <div class="qa"><strong>3. Sao Audit/Idempotency lưu RAM, API Key, X-Tenant-Id mà vẫn đạt chuẩn?</strong> Đã ghi rõ trong <code>Scope &amp; Honesty Notes</code>: đây mới là mức starter cho 1 node để thử lắp ghép; đã tách sẵn Interface (<code>IAuditLogStore</code>, <code>ITenantProvider</code>...) để đổi sang JWT/Redis/DB chỉ sửa <code>DependencyInjection.cs</code>. → <a href="giao-an.html#lop-04">Lớp 4</a> · <a href="giao-an.html#lop-12">Lớp 12</a></div>
-      <div class="qa"><strong>4. Sao gộp 1 file .csproj thay vì tách 4 .csproj?</strong> Để ghép động 21 khối build/Docker gọn hơn; bù bằng <code>ArchitectureTests.cs</code> (Reflection + DFS) chặn gọi ngược tầng, sau này tách 4 project vẫn giữ nguyên namespace. → <a href="giao-an.html#lop-10">Xem Lớp 10</a></div>
-      <div class="qa"><strong>5. Coverage 96.02% có phải test hình thức không?</strong> Không: chạy đủ Unit + Integration + ArchTests + Vòng 4 bật app sống bắn HTTP thật và tắt bật lại DB. <code>coverlet.runsettings</code> chỉ loại file tự sinh trong <code>**/obj/**</code>. → <a href="giao-an.html#lop-10">Lớp 10</a> · <a href="giao-an.html#lop-11">Lớp 11</a></div>
-      <div class="qa"><strong>6. Khác gì bộ demo anh Tâm?</strong> Bộ anh Tâm rất bài bản cho cả vòng đời dự án từ dựng khung đến thêm tính năng mới lâu dài và kiểm tra kỹ qua skill. Em làm theo hướng bổ trợ là đóng gói phần khung ban đầu (21 khối, 2 ngôn ngữ) và bộ check 5 vòng thành CLI Python chạy độc lập (0% AI). → <a href="giao-an.html#lop-01">Xem Lớp 1</a></div>
-      <div class="qa"><strong>7. Xem đủ 15 câu hỏi hóc búa kèm link nhảy từng chương giáo án:</strong> <a href="giao-an.html#transcript-10p">Mở Full Transcript &amp; 15 Q&amp;A ↗</a></div>
+      <div class="card-head"><strong>🛡️ Bỏ túi nhanh 8 câu Q&amp;A hóc búa (bấm link để xem sâu)</strong><span class="tm">Q&amp;A 5p</span></div>
+      <div class="qa"><strong>1. Làm sao 21 mảnh ghép chung nhau không gây lỗi?</strong> Khóa 3 lớp: (1) <code>manifest.json</code> khai <code>requires/conflicts</code> + <code>planner.py</code> chặn sớm (không cho 2 DB); (2) cố định khớp nối Interface &amp; thứ tự 21 công tắc <code>if</code> trong <code>dotnet.py</code> (bật/tắt đồng bộ cả .csproj, DI, Program.cs, TenantId 4 chỗ); (3) kiểm chứng thực tế trên 9 tổ hợp pass 275/275 check. → <a href="giao-an.html#lop-05">Lớp 5</a> · <a href="giao-an.html#lop-06">Lớp 6</a></div>
+      <div class="qa"><strong>2. Sinh từ khuôn giống copy-paste, Unit Test còn ý nghĩa không?</strong> Rất có ý nghĩa: ghép tổ hợp động + đổi schema dễ phát sinh lỗi tương tác (thực tế đã bắt lỗi lộ Audit chéo tenant &amp; lỗi null), và quan trọng nhất là lưới an toàn (cùng <code>ArchitectureTests.cs</code>) khi viết thêm nghiệp vụ về sau. → <a href="giao-an.html#lop-10">Xem Lớp 10</a></div>
+      <div class="qa"><strong>3. Chạy Python (0% AI) thì AI tham gia bao nhiêu?</strong> 3 chỗ đúng sở trường: xây &amp; phản biện bộ khung (22 bước trong <code>ai-inputs/</code>), Lớp 1 hiểu yêu cầu tự nhiên / dừng duyệt 2 lần, và viết nghiệp vụ riêng sau khi đã có khung. → <a href="giao-an.html#lop-12">Xem Lớp 12</a></div>
+      <div class="qa"><strong>4. Phát triển mở rộng lâu dài làm thế nào?</strong> Trên v2.0: viết tiếp nghiệp vụ ở <code>Application</code>/<code>Domain</code>, không chạy đè <code>generate</code>, giữ chất lượng bằng <code>dotnet test</code> + <code>kmsforge verify</code>, đổi starter qua <code>DependencyInjection.cs</code>. Bản sau: tách lệnh thêm tính năng có bảo vệ file tay + luồng <code>/build-feature</code>. → <a href="giao-an.html#lop-04">Lớp 4</a> · <a href="giao-an.html#lop-12">Lớp 12</a></div>
+      <div class="qa"><strong>5. Sao Audit/Idempotency lưu RAM, API Key, X-Tenant-Id mà vẫn đạt chuẩn?</strong> Ghi rõ trong <code>Scope &amp; Honesty Notes</code>: đây mới là mức starter cho 1 node để thử lắp ghép; đã tách sẵn Interface để đổi sang JWT/Redis/DB chỉ sửa <code>DependencyInjection.cs</code>. → <a href="giao-an.html#lop-12">Xem Lớp 12</a></div>
+      <div class="qa"><strong>6. Sao gộp 1 file .csproj thay vì tách 4 .csproj?</strong> Để ghép động 21 khối build/Docker gọn hơn; bù bằng <code>ArchitectureTests.cs</code> (Reflection + DFS) chặn gọi ngược tầng, sau này tách 4 project vẫn giữ nguyên namespace. → <a href="giao-an.html#lop-10">Xem Lớp 10</a></div>
+      <div class="qa"><strong>7. Khác gì bộ demo anh Tâm?</strong> Bộ anh Tâm rất bài bản cho cả vòng đời dự án từ dựng khung đến thêm tính năng mới lâu dài và kiểm tra kỹ qua skill. Em làm theo hướng bổ trợ là đóng gói phần khung ban đầu (21 khối, 2 ngôn ngữ) và bộ check 5 vòng thành CLI Python chạy độc lập (0% AI). → <a href="giao-an.html#lop-01">Xem Lớp 1</a></div>
+      <div class="qa"><strong>8. Xem đủ 17 câu hỏi hóc búa kèm link nhảy từng chương giáo án:</strong> <a href="giao-an.html#transcript-10p">Mở Full Transcript &amp; 17 Q&amp;A ↗</a></div>
     </div>
   </div>
 </body>
