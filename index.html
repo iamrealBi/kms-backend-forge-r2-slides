@@ -496,7 +496,7 @@
           <div class="flow-box blue">
             <div class="fb-num">Đầu vào</div>
             <div class="fb-title">Chọn cấu hình</div>
-            <div class="fb-sub">choices.json / mô tả</div>
+            <div class="fb-sub"><button class="fl" data-file="ex-choices">choices.json</button> / mô tả</div>
           </div>
           <div class="flow-arrow">→</div>
           <div class="flow-box amber">
@@ -527,7 +527,7 @@
           <div class="kpi">
             <strong>275 / 275</strong>
             <span class="kpi-lbl">Bài check tự động PASS</span>
-            <span class="kpi-sub">Tổng 21-43 check/mẫu do verifier.py chạy</span>
+            <span class="kpi-sub">Tổng 21-43 check/mẫu do <button class="fl" data-file="verifier-py">verifier.py</button> chạy</span>
           </div>
           <div class="kpi">
             <strong>96.02%</strong>
@@ -633,7 +633,7 @@
                 <div class="flow-arrow" style="font-size: 16px;">→</div>
                 <div class="flow-box amber" style="padding: 0.85vh 0.3vw;"><div class="fb-title" style="font-size: clamp(12px,0.98vw,14.5px);">🛑 Duyệt 2</div></div>
               </div>
-              <p style="font-size: clamp(13.2px, 1.04vw, 16px); color: var(--muted);">Đọc mô tả tự nhiên (kể cả gõ sai chính tả) → dịch ra <code class="c">request.json</code> và bắt buộc dừng chờ người xác nhận 2 lần.</p>
+              <p style="font-size: clamp(13.2px, 1.04vw, 16px); color: var(--muted);">Đọc mô tả tự nhiên (kể cả gõ sai chính tả) → dịch ra <button class="fl" data-file="ex-request">request.json</button> và bắt buộc dừng chờ người xác nhận 2 lần.</p>
             </div>
 
             <div style="text-align:center; color: var(--teal); font-weight: 800; font-size: clamp(13px, 1.02vw, 15.5px); letter-spacing: 0.02em;">
@@ -725,7 +725,7 @@
         </div>
       </div>
       <div class="s-foot">
-        <span>Trong examples/: request.json / choices.json là input mẫu; chỉ thư mục con generated/ là code sinh ra</span>
+        <span>Trong examples/: <button class="fl" data-file="ex-request">request.json</button> / <button class="fl" data-file="ex-choices">choices.json</button> là input mẫu; chỉ thư mục con generated/ là code sinh ra</span>
       </div>
     </section>
 
@@ -828,7 +828,7 @@
         </div>
       </div>
       <div class="s-foot">
-        <span>Kèm sẵn Directory.Packages.props · .editorconfig · -warnaserror · Dockerfile non-root · CI · 3 Runbooks</span>
+        <span>Kèm sẵn Directory.Packages.props · .editorconfig · -warnaserror · <button class="fl" data-file="gen-dockerfile">Dockerfile</button> non-root · <button class="fl" data-file="gen-ci">CI</button> · 3 Runbooks</span>
       </div>
     </section>
 
